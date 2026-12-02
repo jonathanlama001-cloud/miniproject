@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Waste Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">♻</span>
+      <div>
+        <h1>EcoTrack</h1>
+        <p>Smart Waste Management System</p>
+      </div>
+    </div>
+    <span class="live-status"><span class="pulse"></span> Dashboard</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">WASTE MONITORING</p>
+        <h2>Smart Bin Dashboard</h2>
+        <p class="subtext">Monitor bin levels and identify bins that need collection.</p>
+      </div>
+      <button class="primary-btn" id="demoBtn">Load Demo Data</button>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <p>Total Bins</p>
+        <strong id="totalBins">0</strong>
+        <span>Registered bins</span>
+      </article>
+      <article class="stat-card">
+        <p>Normal Bins</p>
+        <strong id="normalBins">0</strong>
+        <span>Below warning level</span>
+      </article>
+      <article class="stat-card">
+        <p>Needs Collection</p>
+        <strong id="fullBins">0</strong>
+        <span>At or above threshold</span>
+      </article>
+      <article class="stat-card">
+        <p>Average Fullness</p>
+        <strong id="averageFullness">0%</strong>
+        <span>Across all bins</span>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel bins-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Bin Monitoring</h3>
+            <p>Current fullness for each registered bin</p>
+          </div>
+          <span class="tag">Live view</span>
+        </div>
+        <div id="binsList" class="bins-list"></div>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel alerts-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Collection Alerts</h3>
+              <p>Bins that have reached the threshold</p>
+            </div>
+          </div>
+          <div id="alertsList" class="alerts-list"></div>
+        </section>
+
+        <section class="panel settings-panel">
+          <h3>Connection Settings</h3>
+          <p class="settings-description">Use demo readings or connect to an ESP32 data endpoint.</p>
+
+          <label for="threshold">Alert threshold: <strong id="thresholdValue">80%</strong></label>
+          <input id="threshold" type="range" min="50" max="100" value="80">
+
+          <label for="apiUrl">ESP32/API endpoint</label>
+          <input id="apiUrl" type="url" placeholder="http://192.168.1.50/data">
+
+          <button class="secondary-btn" id="connectBtn">Connect to API</button>
+          <p id="connectionMessage" class="connection-message">Demo mode is active.</p>
+        </section>
+      </aside>
+    </section>
+
+    <section class="panel how-panel">
+      <h3>How the system works</h3>
+      <div class="steps">
+        <div><span>01</span><strong>Ultrasonic sensor</strong><p>Measures the gap between the bin top and the waste.</p></div>
+        <div><span>02</span><strong>ESP32</strong><p>Calculates the estimated bin fullness percentage.</p></div>
+        <div><span>03</span><strong>Wi-Fi</strong><p>Sends the bin ID and reading to the dashboard.</p></div>
+        <div><span>04</span><strong>Dashboard</strong><p>Displays levels and flags bins for collection.</p></div>
+      </div>
+    </section>
+
+    <footer>Smart Waste Management System · Mini Project</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
